@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.composelearn.ui.theme.ComposeLearnTheme
 
 @Composable
 fun PaymentCard(
@@ -29,7 +30,7 @@ fun PaymentCard(
     days: String,
     price: String,
     isSelected: Boolean = false,
-    onRadioClick: () -> Unit?
+    onRadioClick: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -40,7 +41,7 @@ fun PaymentCard(
                 shape = RoundedCornerShape(13.dp)
             )
             .padding(8.dp)
-            .clickable { onRadioClick() }
+            .clickable(onClick = onRadioClick)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -55,7 +56,7 @@ fun PaymentCard(
 
             RadioButton(
                 selected = isSelected,
-                onClick = { onRadioClick },
+                onClick = onRadioClick,
                 colors = RadioButtonDefaults.colors(
                     selectedColor = Color(0xFF9CCFFF),
                     unselectedColor = Color(0xFF000000),
@@ -92,11 +93,13 @@ fun PaymentCard(
 @Preview(showBackground = true)
 @Composable
 fun PaymentCardPreview() {
-    PaymentCard(
-        cardType = "Visa",
-        days = "4-15 business days",
-        price = "$105",
-        isSelected = true,
-        onRadioClick = {}
-    )
+    ComposeLearnTheme {
+        PaymentCard(
+            cardType = "Visa",
+            days = "4-15 business days",
+            price = "$105",
+            isSelected = true,
+            onRadioClick = {}
+        )
+    }
 }

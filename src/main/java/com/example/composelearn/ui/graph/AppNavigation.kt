@@ -10,6 +10,7 @@ import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
 import com.example.composelearn.SunRiseSet
 import com.example.composelearn.ui.DeepLinkDetailScreen
+import com.example.composelearn.ui.users.UserScreen
 
 @Composable
 fun AppNavigation(
@@ -21,9 +22,17 @@ fun AppNavigation(
         startDestination = "sunrise"
     ) {
         composable("sunrise") {
-            SunRiseSet(onNavigateToDetail = {
-                navController.navigate("detail/InternalButtonTest")
-            })
+            SunRiseSet(
+                onNavigateToDetail = {
+                    navController.navigate("detail/InternalButtonTest")
+                },
+                onNavigateToUserList = {
+                    navController.navigate("users")
+                }
+            )
+        }
+        composable("users") {
+            UserScreen()
         }
         composable(
             route = "detail/{name}",

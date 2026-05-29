@@ -38,6 +38,9 @@ import com.example.composelearn.ui.graph.SunRise
 import com.example.composelearn.ui.theme.ComposeLearnTheme
 import androidx.core.net.toUri
 
+import dagger.hilt.android.AndroidEntryPoint
+
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -55,7 +58,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun SunRiseSet(onNavigateToDetail: () -> Unit = {}) {
+fun SunRiseSet(onNavigateToDetail: () -> Unit = {}, onNavigateToUserList: () -> Unit = {}) {
     val context = LocalContext.current
     var simUriNoMatch by remember { mutableStateOf("https://en.wikipedia.org/wiki/Spider-Man") }
 
@@ -83,6 +86,15 @@ fun SunRiseSet(onNavigateToDetail: () -> Unit = {}) {
             modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp)
         ) {
             Text("1. Simple Navigation Test")
+        }
+        
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(
+            onClick = onNavigateToUserList,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp)
+        ) {
+            Text("UserList")
         }
         
         Spacer(modifier = Modifier.height(16.dp))
